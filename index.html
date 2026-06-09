@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CORE_SYSTEM_OS - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#273647",
+                    "tertiary-fixed-dim": "#00dce6",
+                    "surface-container-lowest": "#010f1f",
+                    "secondary-fixed": "#79ff5b",
+                    "on-primary-fixed": "#191a2d",
+                    "surface-container-highest": "#273647",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#00888f",
+                    "surface-container-low": "#0d1c2d",
+                    "outline-variant": "#47464c",
+                    "surface": "#051424",
+                    "on-primary-fixed-variant": "#44455b",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#002022",
+                    "outline": "#919097",
+                    "surface-tint": "#c5c4df",
+                    "secondary-container": "#2ff801",
+                    "background": "#051424",
+                    "inverse-surface": "#d4e4fa",
+                    "on-secondary-fixed": "#022100",
+                    "secondary": "#d7ffc5",
+                    "on-secondary": "#053900",
+                    "on-surface-variant": "#c8c5cd",
+                    "tertiary-fixed": "#6ff6ff",
+                    "primary-fixed": "#e1e0fb",
+                    "surface-container": "#122131",
+                    "tertiary-container": "#001011",
+                    "inverse-primary": "#5c5c73",
+                    "on-primary-container": "#797991",
+                    "tertiary": "#00dce6",
+                    "surface-dim": "#051424",
+                    "on-secondary-container": "#0f6d00",
+                    "on-tertiary-fixed-variant": "#004f53",
+                    "surface-container-high": "#1c2b3c",
+                    "on-surface": "#d4e4fa",
+                    "on-primary": "#2e2f43",
+                    "primary-fixed-dim": "#c5c4df",
+                    "surface-bright": "#2c3a4c",
+                    "primary-container": "#0a0b1e",
+                    "inverse-on-surface": "#233143",
+                    "on-background": "#d4e4fa",
+                    "secondary-fixed-dim": "#2ae500",
+                    "on-tertiary": "#00373a",
+                    "error": "#ffb4ab",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#095300",
+                    "primary": "#c5c4df"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "grid-unit": "4px",
+                    "gutter": "24px",
+                    "margin-safe": "40px",
+                    "stack-lg": "48px",
+                    "stack-xs": "8px",
+                    "stack-md": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Space Mono"],
+                    "headline-md": ["Space Mono"],
+                    "data-display": ["JetBrains Mono"],
+                    "body-md": ["Geist"],
+                    "headline-lg": ["Space Mono"],
+                    "body-lg": ["Geist"],
+                    "label-caps": ["Space Mono"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "data-display": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.2em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #051424;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(1, 15, 31, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 220, 230, 0.2);
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 220, 230, 0.4), transparent);
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 243, 255, 0.1);
+            position: absolute;
+            animation: scan 8s linear infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .glow-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 220, 230, 0.6);
+        }
+
+        .glow-text-green {
+            text-shadow: 0 0 10px rgba(121, 255, 91, 0.6);
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .led-dot {
+            box-shadow: 0 0 6px currentColor;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #010f1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00dce6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="dark text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-tertiary/20">
+<div class="flex justify-between items-center px-margin-safe h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary active:scale-95 duration-100 cursor-pointer" data-icon="terminal">terminal</span>
+<h1 class="font-headline-md text-headline-md tracking-tighter text-tertiary dark:text-tertiary-fixed-dim">CORE_SYSTEM_OS</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8">
+<span class="font-label-caps text-label-caps text-secondary-fixed dark:text-secondary-fixed-dim hover:text-secondary-fixed transition-colors cursor-pointer">DASH</span>
+<span class="font-label-caps text-label-caps text-outline dark:text-outline-variant hover:text-secondary-fixed transition-colors cursor-pointer">NODES</span>
+<span class="font-label-caps text-label-caps text-outline dark:text-outline-variant hover:text-secondary-fixed transition-colors cursor-pointer">LOGS</span>
+</div>
+<span class="material-symbols-outlined text-tertiary hover:text-secondary-fixed transition-colors cursor-pointer active:scale-95 duration-100" data-icon="settings_input_component">settings_input_component</span>
+</div>
+</div>
+</header>
+<main class="pt-24 px-margin-safe max-w-screen-xl mx-auto grid grid-cols-12 gap-gutter">
+<!-- SECTION 1: SYSTEM STATUS -->
+<section class="col-span-12 lg:col-span-4 space-y-gutter">
+<div class="glass-card p-6 rounded-none flex flex-col gap-6 relative overflow-hidden">
+<div class="scanline"></div>
+<div class="flex justify-between items-center">
+<h2 class="font-label-caps text-label-caps text-tertiary tracking-widest uppercase">SYSTEM STATUS</h2>
+<span class="font-data-display text-[10px] text-outline opacity-50 uppercase">ID: 0x8842-A</span>
+</div>
+<div class="flex flex-col items-center justify-center py-4 relative">
+<svg class="w-48 h-48" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-tertiary stroke-current progress-ring__circle drop-shadow-[0_0_8px_rgba(0,220,230,0.5)]" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="55.2" stroke-linecap="butt" stroke-width="8"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg text-tertiary glow-text-cyan">78%</span>
+<span class="font-label-caps text-[10px] text-outline uppercase tracking-tighter">CPU LOAD</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span class="text-on-surface">RAM USAGE</span>
+<span class="text-secondary-fixed glow-text-green">42%</span>
+</div>
+<div class="h-2 bg-surface-container-low border border-tertiary/10 relative">
+<div class="h-full bg-secondary-fixed shadow-[0_0_12px_rgba(121,255,91,0.5)]" style="width: 42%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between font-label-caps text-[10px]">
+<span class="text-on-surface">DISK I/O</span>
+<span class="text-tertiary">12%</span>
+</div>
+<div class="h-2 bg-surface-container-low border border-tertiary/10 relative">
+<div class="h-full bg-tertiary/40" style="width: 12%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ASYNC STATUS -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card p-4 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed led-dot"></div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Uptime</span>
+<span class="font-data-display text-on-surface">142:12:04</span>
+</div>
+</div>
+<div class="glass-card p-4 flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary led-dot"></div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[10px] text-outline uppercase">Temp</span>
+<span class="font-data-display text-on-surface">42.4°C</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: NETWORK ACTIVITY -->
+<section class="col-span-12 lg:col-span-8 flex flex-col gap-gutter">
+<div class="glass-card p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-label-caps text-label-caps text-tertiary tracking-widest uppercase">NETWORK ACTIVITY</h2>
+<div class="flex gap-4">
+<span class="font-data-display text-[10px] text-secondary-fixed uppercase">RX: 1.2 GB/S</span>
+<span class="font-data-display text-[10px] text-tertiary uppercase">TX: 450 MB/S</span>
+</div>
+</div>
+<div class="flex-1 relative min-h-[300px] border-l border-b border-tertiary/20">
+<!-- Background Grid for Chart -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-10 pointer-events-none">
+<div class="border-t border-tertiary w-full"></div>
+<div class="border-t border-tertiary w-full"></div>
+<div class="border-t border-tertiary w-full"></div>
+<div class="border-t border-tertiary w-full"></div>
+</div>
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 300">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00dce6" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#00dce6" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,250 Q100,100 200,200 T400,150 T600,280 T800,50 T1000,200 L1000,300 L0,300 Z" fill="url(#chartGradient)"></path>
+<path class="drop-shadow-[0_0_10px_rgba(0,220,230,0.8)]" d="M0,250 Q100,100 200,200 T400,150 T600,280 T800,50 T1000,200" fill="none" stroke="#00dce6" stroke-width="2"></path>
+</svg>
+</div>
+<div class="mt-6 flex justify-between font-data-display text-[10px] text-outline uppercase">
+<span>12:00</span>
+<span>14:00</span>
+<span>16:00</span>
+<span>18:00</span>
+<span>20:00</span>
+<span>Current</span>
+</div>
+</div>
+<!-- SECTION 3: ACTION CARDS BENTO GRID -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<button class="glass-card group p-6 flex flex-col items-center justify-center gap-4 hover:bg-tertiary/10 transition-all duration-300 border-b-4 border-b-transparent hover:border-b-tertiary active:scale-95">
+<span class="material-symbols-outlined text-tertiary text-4xl group-hover:scale-110 transition-transform" data-icon="hub">hub</span>
+<span class="font-label-caps text-label-caps text-on-surface">NODE SCAN</span>
+<span class="font-data-display text-[10px] text-outline opacity-60">12 ACTIVE</span>
+</button>
+<button class="glass-card group p-6 flex flex-col items-center justify-center gap-4 hover:bg-secondary-fixed/10 transition-all duration-300 border-b-4 border-b-transparent hover:border-b-secondary-fixed active:scale-95">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl group-hover:scale-110 transition-transform" data-icon="security">security</span>
+<span class="font-label-caps text-label-caps text-on-surface">SECURITY</span>
+<span class="font-data-display text-[10px] text-outline opacity-60">ENCRYPTED</span>
+</button>
+<button class="glass-card group p-6 flex flex-col items-center justify-center gap-4 hover:bg-tertiary-fixed/10 transition-all duration-300 border-b-4 border-b-transparent hover:border-b-tertiary-fixed active:scale-95">
+<span class="material-symbols-outlined text-tertiary-fixed text-4xl group-hover:scale-110 transition-transform" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-caps text-label-caps text-on-surface">LOGS</span>
+<span class="font-data-display text-[10px] text-outline opacity-60">0 ERRORS</span>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 md:hidden bg-surface-container-lowest/90 backdrop-blur-xl border-t border-secondary/20">
+<div class="flex justify-around items-center h-20 pb-safe px-4">
+<div class="flex flex-col items-center justify-center text-secondary-fixed dark:text-secondary-fixed-dim drop-shadow-[0_0_8px_rgba(121,255,91,0.5)] cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1">DASH</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant opacity-60 hover:opacity-100 transition-opacity cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-label-caps text-label-caps mt-1">NODES</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant opacity-60 hover:opacity-100 transition-opacity cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-caps text-label-caps mt-1">LOGS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant opacity-60 hover:opacity-100 transition-opacity cursor-pointer active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-label-caps text-label-caps mt-1">SYS</span>
+</div>
+</div>
+</nav>
+<!-- UI Interaction Script -->
+<script>
+        // Micro-interaction: Animated terminal-style cursor for text
+        document.addEventListener('DOMContentLoaded', () => {
+            const dataDisplays = document.querySelectorAll('.font-data-display');
+            dataDisplays.forEach(el => {
+                if(Math.random() > 0.7) {
+                    setInterval(() => {
+                        const original = el.innerText;
+                        if(Math.random() > 0.95) {
+                            el.innerText = 'FETCHING...';
+                            setTimeout(() => el.innerText = original, 500);
+                        }
+                    }, 3000);
+                }
+            });
+
+            // Pulse effect for the LED dots
+            const leds = document.querySelectorAll('.led-dot');
+            leds.forEach(led => {
+                const duration = 1500 + Math.random() * 2000;
+                led.animate([
+                    { opacity: 1, transform: 'scale(1)' },
+                    { opacity: 0.5, transform: 'scale(1.2)' },
+                    { opacity: 1, transform: 'scale(1)' }
+                ], {
+                    duration: duration,
+                    iterations: Infinity,
+                    easing: 'ease-in-out'
+                });
+            });
+        });
+    </script>
+</body></html>
